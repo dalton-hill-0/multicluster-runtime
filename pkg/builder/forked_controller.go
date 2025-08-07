@@ -383,9 +383,7 @@ func (blder *TypedBuilder[request]) doWatch() error {
 		hdler := func(clusterName string, cl cluster.Cluster) handler.TypedEventHandler[client.Object, request] {
 			var hdler handler.TypedEventHandler[client.Object, request]
 			reflect.ValueOf(&hdler).Elem().Set(reflect.ValueOf(mchandler.ForCluster(handler.WithLowPriorityWhenUnchanged(handler.EnqueueRequestForOwner(
-				blder.mgr.GetLocalManager().GetScheme(), cl.GetRESTMapper(),
-				blder.forInput.object,
-				opts...,
+				cl.GetScheme(), cl.GetRESTMapper(), blder.forInput.object, opts...,
 			)), clusterName)))
 			return hdler
 		}
